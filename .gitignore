@@ -205,3 +205,43 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+
+# ========================
+# GLOBAL
+# ========================
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# ========================
+# BACKEND (FastAPI)
+# ========================
+backend/venv/
+backend/env/
+backend/.env
+
+# Test & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ========================
+# FRONTEND (Angular)
+# ========================
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# ========================
+# IDE / EDITOR
+# ========================
+.vscode/
+.idea/
+
+# ========================
+# OS
+# ========================
+Desktop.ini
