@@ -222,7 +222,13 @@ Thumbs.db
 backend/venv/
 backend/env/
 backend/.env
-
+backend/*.log
+backend/app/__pycache__/
+backend/app/core/__pycache__/
+backend/app/api/__pycache__/
+backend/app/api/v1/__pycache__/
+backend/app/models/__pycache__/
+backend/app/service/__pycache__/
 # Test & coverage
 .pytest_cache/
 .coverage
