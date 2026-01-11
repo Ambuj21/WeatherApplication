@@ -1,0 +1,45 @@
+<!-- Fixed Header -->
+<nav class="navbar navbar-dark bg-dark fixed-top shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-semibold" routerLink="/">
+      🌤️ Weather AI
+    </a>
+  </div>
+</nav>
+
+<!-- Page Wrapper -->
+<div class="page-wrapper">
+
+  <!-- Fixed Sidebar -->
+  <aside class="sidebar bg-light">
+    <div class="sidebar-header px-3 py-3 border-bottom">
+      <small class="text-muted">MENU</small>
+    </div>
+
+    <ul class="nav flex-column px-2 pt-2">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
+          📊 Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/weather" routerLinkActive="active">
+          🌦️ Weather
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/forecast" routerLinkActive="active">
+          📅 Forecast
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Dynamic Content -->
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

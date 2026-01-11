@@ -1,0 +1,8 @@
+.weather-container {
+  max-width: 500px;
+  margin: 40px auto;
+}
+
+.card-header {
+  font-weight: 500;
+}

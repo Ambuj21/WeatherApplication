@@ -1,0 +1,111 @@
+<div class="weather-container">
+
+  <!-- Search Card -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+      <h4 class="card-title text-center mb-3">
+        🌦️ Weather Search
+      </h4>
+
+      <form (ngSubmit)="onSubmit()" #weatherForm="ngForm">
+
+        <div class="input-group mb-3">
+          <input
+            type="text"
+            class="form-control"
+            name="city"
+            placeholder="Enter city name"
+            [(ngModel)]="city"
+            required
+          >
+          <button
+            class="btn btn-primary"
+            type="submit"
+            [disabled]="weatherForm.invalid"
+          >
+            Get Weather
+          </button>
+        </div>
+
+        <p class="text-center text-muted small mb-0">
+          Enter a city to fetch location and weather details
+        </p>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Location Card -->
+  <div class="card shadow-sm mb-4" *ngIf="cityDetails">
+    <div class="card-header bg-primary text-white">
+      📍 Location Details
+    </div>
+
+    <div class="card-body">
+      <h5 class="mb-1">{{ cityDetails.name }}</h5>
+      <p class="text-muted small mb-3">
+        {{ cityDetails.display_name }}
+      </p>
+
+      <div class="row text-center">
+        <div class="col">
+          <small class="text-muted">Latitude</small>
+          <p class="fw-semibold mb-0">{{ cityDetails.lat }}</p>
+        </div>
+        <div class="col">
+          <small class="text-muted">Longitude</small>
+          <p class="fw-semibold mb-0">{{ cityDetails.lon }}</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="d-flex justify-content-between">
+        <span><strong>Type:</strong> {{ cityDetails.type }}</span>
+        <span>
+          <strong>Importance:</strong>
+          {{ cityDetails.importance | number:'1.2-2' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weather Card -->
+  <div class="card shadow-sm" *ngIf="weather">
+    <div class="card-header bg-success text-white">
+      ☀️ Current Weather
+    </div>
+
+    <div class="card-body">
+      <div class="row text-center">
+
+        <div class="col-6 mb-3">
+          <small class="text-muted">Temperature</small>
+          <h5>{{ weather.main.temp }} °C</h5>
+        </div>
+
+        <div class="col-6 mb-3">
+          <small class="text-muted">Humidity</small>
+          <h5>{{ weather.main.humidity }} %</h5>
+        </div>
+
+        <div class="col-6">
+          <small class="text-muted">Condition</small>
+          <p class="fw-semibold mb-0">
+            {{ weather.weather[0].description | titlecase }}
+          </p>
+        </div>
+
+        <div class="col-6">
+          <small class="text-muted">Wind Speed</small>
+          <p class="fw-semibold mb-0">
+            {{ weather.wind.speed }} m/s
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
